@@ -1,0 +1,13 @@
+# Extraction fictionnelle de mise en page Word
+
+Format : A4 portrait, 21 x 29,7 cm.
+Marges : 2 cm en haut et en bas, 2,5 cm à gauche et à droite.
+Style Normal : Arial 11 pt, texte noir, aligné à gauche, interligne 1,15, espace après paragraphe 6 pt.
+Style Titre 1 : Arial 16 pt, gras, couleur bleu foncé, espace avant 12 pt et après 6 pt.
+Style Titre 2 : Arial 13 pt, gras, couleur bleu foncé, espace avant 10 pt et après 4 pt.
+En-tête : titre du document en Arial 9 pt gris, aligné à droite.
+Pied de page : numéro de page centré en Arial 9 pt.
+Tableaux : bordures grises fines, ligne d’en-tête en gras avec fond gris clair.
+Saut de page : avant la section Perspectives.
+
+Cette fixture décrit une extraction et non un fichier DOCX binaire.

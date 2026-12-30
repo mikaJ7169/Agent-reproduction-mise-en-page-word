@@ -1,0 +1,17 @@
+display_name = "Reproduction mise en page Word"
+description = "Analyse une référence Word et reproduit sa mise en page dans le brouillon, avec une spécification mesurable et un RTF compatible Word si demandé."
+safety = "safe"
+agent_type = "subagent"
+system_prompt_id = "mise-en-page-word"
+bypass_tool_permissions = false
+enabled_tools = ["read_file", "grep"]
+include_project_context = false
+include_commit_signature = false
+
+[tools.read_file]
+permission = "always"
+allowlist = ["**/.vibe/orchestrateur-style/sources/**"]
+
+[tools.grep]
+permission = "always"
+allowlist = ["**/.vibe/orchestrateur-style/sources/**"]
