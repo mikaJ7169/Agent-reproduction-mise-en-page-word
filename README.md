@@ -1,8 +1,45 @@
-# Orchestrateur de style et de mise en page Word — Vibe 2.9.4 et 3.2.9
+# Orchestrateur de style et de mise en page Word
+
+## Agent managé pour Contexte → Agents
+
+Le point d’entrée `main.py` définit l’agent Agents SDK `orchestrateur-style`, décrit comme **Orchestrateur de style rédactionnel**. C’est cette version managée — et non les seuls profils TOML — qui permet de l’afficher dans le catalogue **Vibe Desktop → Contexte → Agents**, comme `verification-site`.
+
+L’orchestrateur est le seul agent principal du catalogue. Ses cinq spécialistes sont déclarés comme sous-agents de délégation, pas comme cinq cartes supplémentaires :
+
+- `analyste-consignes` ;
+- `analyste-editorial` ;
+- `redacteur-style` ;
+- `controle-qualite` ;
+- `mise-en-page-word`.
+
+Après confirmation du déploiement par l’assistant, la procédure utilisateur est uniquement graphique :
+
+1. Ouvrir ou redémarrer Vibe Desktop et utiliser le même workspace Mistral que celui du déploiement.
+2. Ouvrir **Contexte → Agents**.
+3. Sélectionner la carte **`orchestrateur-style`** et démarrer une session.
+4. Joindre les documents de consignes, l’ancien rapport, le nouveau document et, si souhaité, la référence Word. Indiquer le nom du sous-dossier de sortie souhaité.
+
+Aucune commande `/agent`, aucun script PowerShell et aucune copie de profil ne sont nécessaires pour cette version managée. La présence effective de la carte doit être confirmée visuellement dans Vibe Desktop ; un chargement local ou une commande de déploiement ne suffit pas à le prouver.
+
+### Périmètre d’exécution managé
+
+- sandbox Mistral sans réseau, sans connecteur et sans outils shell ou fichiers génériques ;
+- pièces jointes copiées en lecture seule par `materialize_resource` sous `/session-uploads/` ;
+- outils dédiés `list_documents`, `read_document`, `extract_docx` et `write_output` ;
+- lectures limitées à `/session-uploads/`, `sources/` et `sortie/` ;
+- écritures UTF-8 limitées aux fichiers relatifs sous `sortie/`, avec refus des chemins absolus et des segments `..` ;
+- aucune suppression ;
+- sous-agents sans outil, sans accès au sandbox, sans shell, sans réseau et sans délégation : l’orchestrateur leur transmet le contenu nécessaire dans chaque mission ;
+- extraction DOCX réelle en texte et XML (`document.xml`, styles, numérotation, en-têtes et pieds de page).
+
+Cette version produit du Markdown, un rapport, une spécification de mise en page et éventuellement du RTF compatible Word. Elle ne contient pas de convertisseur DOCX : elle ne doit jamais renommer un Markdown ou un RTF en DOCX.
+
+Fichiers de déploiement : `main.py`, `pyproject.toml`, `uv.lock`, `Dockerfile`, `.python-version` et `src/orchestrateur_style/`. Le déploiement managé construit le commit Git poussé, pas la copie de travail locale.
 
 ## Contenu du dépôt
 
-- `.vibe/agents/orchestrateur-style.toml` : agent principal utilisateur.
+- `main.py` : agent principal managé Agents SDK et outils de documents à périmètre contrôlé.
+- `.vibe/agents/orchestrateur-style.toml` : agent principal utilisateur pour les sessions Vibe Code locales.
 - `.vibe/agents/analyste-consignes.toml` : extraction des règles explicites.
 - `.vibe/agents/analyste-editorial.toml` : analyse de votre manière d’écrire.
 - `.vibe/agents/redacteur-style.toml` : rédaction et correction dans ce style.
@@ -123,3 +160,23 @@ Ces tests prouvent la découverte et la sélection de l’orchestrateur, pas le 
 - `tests/fixtures/reference-mise-en-page.txt` : extraction Word fictionnelle utilisée par le second scénario.
 
 Les tests avec API sont distincts de la vérification statique afin de ne pas confondre chargement de la configuration et consommation du modèle.
+
+## Vérifications de la version Agents SDK
+
+Commandes de maintenance, à exécuter depuis la racine du dépôt :
+
+```bash
+uv run agents info
+uv run python -m unittest -v tests.test_agents_sdk
+```
+
+Résultats effectivement obtenus avec `mistralai-agents` 1.2.1 :
+
+- `agents info` charge `orchestrateur-style`, ses quatre outils de documents, `materialize_resource` pour le déploiement et les cinq sous-agents sans outil ;
+- cinq tests `unittest` passent ;
+- la boucle de l’agent et la délégation de **chacun des cinq sous-agents** sont exercées avec `ScriptedModel`, sans appel à un modèle externe et avec télémétrie de test désactivée ;
+- les refus de lecture hors périmètre, d’écriture hors `sortie/` et de traversée `..` sont testés ;
+- une écriture de plus de 48 Kio est vérifiée après réassemblage, accents compris ;
+- l’extraction du texte, des styles et des en-têtes d’un DOCX fictionnel est testée avec une vraie archive ZIP Open XML.
+
+Ces tests ne prouvent ni le déploiement managé, ni l’affichage graphique dans Vibe Desktop, ni le déroulement complet d’une vraie mission avec appels payants au modèle. Ces vérifications sont distinctes.
