@@ -1,0 +1,17 @@
+display_name = "Rédacteur de style"
+description = "Propose le plan et rédige le document complet en appliquant les consignes prioritaires et le guide de style validé."
+safety = "safe"
+agent_type = "subagent"
+system_prompt_id = "redacteur-style"
+bypass_tool_permissions = false
+enabled_tools = ["read_file", "grep"]
+include_project_context = false
+include_commit_signature = false
+
+[tools.read_file]
+permission = "always"
+allowlist = ["**/.vibe/orchestrateur-style/sources/**"]
+
+[tools.grep]
+permission = "always"
+allowlist = ["**/.vibe/orchestrateur-style/sources/**"]

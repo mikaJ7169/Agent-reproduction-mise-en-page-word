@@ -1,0 +1,17 @@
+display_name = "Contrôle qualité"
+description = "Compare le brouillon aux sources, aux consignes et au guide de style, puis localise les corrections sans réécrire le document."
+safety = "safe"
+agent_type = "subagent"
+system_prompt_id = "controle-qualite"
+bypass_tool_permissions = false
+enabled_tools = ["read_file", "grep"]
+include_project_context = false
+include_commit_signature = false
+
+[tools.read_file]
+permission = "always"
+allowlist = ["**/.vibe/orchestrateur-style/sources/**"]
+
+[tools.grep]
+permission = "always"
+allowlist = ["**/.vibe/orchestrateur-style/sources/**"]
