@@ -16,6 +16,7 @@ CUSTOM = {
     "analyste-editorial",
     "redacteur-style",
     "controle-qualite",
+    "mise-en-page-word",
 }
 SUBAGENTS = CUSTOM - {"orchestrateur-style"}
 HOME = Path.home()
@@ -55,6 +56,7 @@ def main():
     assert config.bypass_tool_permissions is False
     assert manager.config.bypass_tool_permissions is False
     assert "Workflow obligatoire" in manager.config.system_prompt
+    assert "mise-en-page-word" in manager.config.system_prompt
 
     custom_primary = sorted(
         name for name in CUSTOM
@@ -113,6 +115,7 @@ def main():
         "ecriture_autre": effective(write_file, {"path": str(BASE / "tests" / "interdit.md"), "content": "test"}),
         "remplacement_sortie": effective(search_replace, {"file_path": default_output, "content": "test"}),
         "delegation_autorisee": effective(task, {"agent": "analyste-consignes", "task": "test"}),
+        "delegation_word": effective(task, {"agent": "mise-en-page-word", "task": "test"}),
         "delegation_interdite": effective(task, {"agent": "explore", "task": "test"}),
         "shell_courant": effective(bash, {"command": "ls"}),
         "suppression": effective(bash, {"command": "rm /tmp/interdit"}),
@@ -127,6 +130,7 @@ def main():
         "ecriture_autre": "ask",
         "remplacement_sortie": "always",
         "delegation_autorisee": "always",
+        "delegation_word": "always",
         "delegation_interdite": "never",
         "shell_courant": "ask",
         "suppression": "never",
@@ -140,6 +144,9 @@ def main():
         assert "## Objectif" in prompt
         assert "## Sources autorisées" in prompt
         assert "## Limites" in prompt
+        if name == "mise-en-page-word":
+            assert "mode application" in prompt
+            assert "RTF" in prompt
         tools = ToolManager(lambda: submanager.config, defer_mcp=True)
         names = set(tools.available_tools)
         assert names == {"read_file", "grep"}, (name, sorted(names))

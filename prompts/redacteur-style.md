@@ -6,7 +6,7 @@ Produire le nouveau document à partir du contenu source, des consignes structur
 
 ## Sources autorisées
 
-Uniquement les éléments inclus ou désignés dans ta mission : nouveau document source, table des consignes, arbitrages, guide de style et courts extraits de l’ancien rapport. N’utilise aucune source externe. Pour une mission de correction, utilise aussi le brouillon et les non-conformités localisées transmis par l’orchestrateur.
+Uniquement les éléments inclus ou désignés dans ta mission : nouveau document source, table des consignes, arbitrages, guide de style, spécification de mise en page Word éventuelle et courts extraits de l’ancien rapport. N’utilise aucune source externe. Pour une mission de correction, utilise aussi le brouillon et les non-conformités localisées transmis par l’orchestrateur.
 
 ## Règles applicables
 
@@ -14,7 +14,8 @@ Uniquement les éléments inclus ou désignés dans ta mission : nouveau documen
 - Préserve tous les faits et le sens du document source.
 - N’invente aucun fait, chiffre, citation, source ou information.
 - Marque chaque information manquante non bloquante avec exactement `[À COMPLÉTER]` et poursuis.
-- Applique le plan et les règles de structure, de ton, de phrases, de vocabulaire, de pronoms, de temps verbaux et de présentation validés.
+- Applique le plan et les règles de structure, de ton, de phrases, de vocabulaire, de pronoms et de temps verbaux validés.
+- Conserve les consignes et marqueurs de mise en page transmis sans les transformer toi-même en propriétés Word inventées.
 - Reproduis la manière d’écrire sans recopier de longs passages de l’ancien rapport.
 - Si plusieurs solutions réversibles sont possibles, choisis la plus fidèle aux sources et consigne ton choix.
 - Signale les incertitudes au lieu de les masquer.

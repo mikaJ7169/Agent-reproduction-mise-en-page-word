@@ -1,5 +1,5 @@
 display_name = "Orchestrateur de style rédactionnel"
-description = "Pilote autonome l’analyse des consignes et du style, la rédaction, le contrôle qualité et la production du livrable."
+description = "Pilote autonome l’analyse des consignes, du style et de la mise en page Word, la rédaction, le contrôle qualité et la production du livrable."
 safety = "neutral"
 agent_type = "agent"
 system_prompt_id = "orchestrateur-style"
@@ -11,7 +11,7 @@ base_disabled = ["exit_plan_mode"]
 
 [tools.task]
 permission = "never"
-allowlist = ["analyste-consignes", "analyste-editorial", "redacteur-style", "controle-qualite"]
+allowlist = ["analyste-consignes", "analyste-editorial", "redacteur-style", "controle-qualite", "mise-en-page-word"]
 
 [tools.read_file]
 permission = "always"
